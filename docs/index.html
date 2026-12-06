@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102e4e"><title>ReisoVedlys · Pamainų planavimas</title>
+<link rel="icon" href="assets/app-icon.png"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="head-inner"><img src="assets/app-icon.png" alt="ReisoVedlys logotipas"><div><h1>ReisoVedlys</h1><p>Vilniaus viešojo transporto pamainų planavimas</p></div><div class="head-actions"><span id="userLabel">Neprisijungta</span><button id="logout" class="ghost" hidden>Atsijungti</button></div></div></header>
+<main>
+<section class="card intro"><div><h2>Pamainas sudaryk iš tikro GTFS tvarkaraščio</h2><p>Pasirink datą, autobusą arba troleibusą, kryptį ir išvykimus. Išsaugok pamainas savo paskyroje arba atsisiųsk „Android“ programėlei tinkamą JSON.</p><span id="feedStatus" class="pill">Tikrinami duomenys…</span></div></section>
+<section id="authCard" class="card"><div class="sectionhead"><h2>Registracija ir prisijungimas</h2><p>Registruokitės el. paštu ir slaptažodžiu. Kiekvieno vartotojo pamainos yra privačios.</p></div>
+<div class="auth-layout"><div><label for="email">El. paštas</label><input id="email" type="email" autocomplete="email" placeholder="vardas@example.com"></div>
+<div><label for="password">Slaptažodis</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="Bent 8 simboliai"></div>
+<div class="buttons align-bottom"><button id="login">Prisijungti</button><button id="signup" class="secondary">Registruotis</button><button id="resetPassword" class="ghostDark">Atkurti slaptažodį</button></div></div>
+<div id="recoveryPanel" hidden><label for="newPassword">Naujas slaptažodis</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Naujas slaptažodis (bent 8 simboliai)"><div class="buttons"><button id="applyNewPassword">Išsaugoti naują slaptažodį</button></div></div><p id="authMessage" class="help" role="status">Prieš prisijungiant būtina sukonfigūruoti „Supabase“ (žr. README).</p></section>
+<div class="columns">
+<section class="card"><h2>Rask išvykimus</h2>
+<label for="date">Data</label><input id="date" type="date">
+<label for="route">Maršrutas</label><select id="route"><option value="">Įkeliama…</option></select>
+<label for="direction">Kryptis / pirmoji stotelė</label><select id="direction"><option value="">Visos kryptys</option></select>
+<label>Valandų intervalas</label><div class="periods" id="periods"></div>
+<label for="search">Papildoma paieška</label><input id="search" placeholder="Laikas arba stotelės pavadinimas">
+<div class="buttons"><button id="addSelected">+ Įtraukti pažymėtus reisus</button><button id="selectPage" class="secondary">Pažymėti matomus</button></div>
+<p class="help" id="filterStatus" role="status">Pasirinkite maršrutą.</p>
+<div class="results" id="results"></div><div class="pager"><button id="prev" class="ghostDark">Ankstesni</button><span id="pageInfo"></span><button id="next" class="ghostDark">Kiti</button></div>
+</section>
+<section class="card"><div class="sectionhead"><h2>Mano pamaina</h2><p id="shiftCount">0 reisų</p></div>
+<label for="shiftName">Pamainos pavadinimas</label><input id="shiftName" maxlength="100" placeholder="Pvz., Pamaina 101">
+<div class="buttons"><button id="saveShift">Išsaugoti paskyroje</button><button id="fresh" class="secondary">Nauja</button><button id="download" class="secondary">Eksportuoti JSON</button></div>
+<div class="buttons"><button id="import" class="ghostDark">Importuoti JSON</button><input id="importFile" hidden type="file" accept=".json,application/json"><button id="print" class="ghostDark">Spausdinti</button></div>
+<p class="help" id="shiftMessage" role="status"></p><div id="shiftItems" class="shift-items"></div>
+<hr><h3>Mano išsaugotos pamainos</h3>
+<p class="help">Prisijungus pamainos saugomos privačiai „Supabase“ duomenų bazėje; kitu įrenginiu galima prisijungti prie tos pačios paskyros.</p>
+<div class="buttons"><button id="refreshShifts" class="secondary">Atnaujinti sąrašą</button></div><div id="savedShifts"></div>
+</section></div>
+</main><footer>ReisoVedlys · Kūrėjas Aisttiiss · GTFS šaltinis: <a href="https://www.stops.lt/vilnius/vilnius/gtfs.zip">stops.lt</a> · Dienų tvarkaraščiai generuojami automatiškai.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+<script src="config.js" defer></script><script src="app.js" defer></script>
+</body></html>
