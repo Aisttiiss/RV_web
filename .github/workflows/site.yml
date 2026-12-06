@@ -1,0 +1,43 @@
+name: Publish website and update Vilnius GTFS
+on:
+  schedule:
+    - cron: '25 3 * * *'  # 05:25 winter / 06:25 summer Vilnius time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'tools/**'
+      - 'supabase/**'
+      - '.github/workflows/site.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and parse daily GTFS (retain previous good version on failure)
+        shell: bash
+        run: |
+          python tools/gtfs_build.py --out docs/data --days 3 || {
+            echo 'GTFS refresh failed; will publish last repository version if available'
+            test -f docs/data/status.json || exit 1
+          }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
